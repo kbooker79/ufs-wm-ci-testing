@@ -57,7 +57,7 @@ jobs:
           export CHANGE_ID=${{ github.event.pull_request.number }} 
           export WM_OPERATIONAL_TESTS=control_c48
           CREATE_BASELINE=false 
-          tests/./rt.sh -a $ACCNR -e -n '$WM_OPERATIONAL_TESTS $UFS_COMPILER'
+          tests/./rt.sh -a $ACCNR -e -n "$WM_OPERATIONAL_TESTS $UFS_COMPILER"
 
       - name: UFS Weather Model Post Test Results 
         run: |
