@@ -71,7 +71,7 @@ jobs:
           cat .cicd/scripts/post_test_results.sh
           .cicd/scripts/post_test_results.sh $UFS_PLATFORM RT 
       - name: Upload workspace files
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: workspace-bundle
           path: "*.tgz"
