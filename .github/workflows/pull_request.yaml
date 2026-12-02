@@ -70,3 +70,10 @@ jobs:
           cd ${GITHUB_WORKSPACE}
           cat .cicd/scripts/post_test_results.sh
           .cicd/scripts/post_test_results.sh $UFS_PLATFORM RT 
+          
+      - name: Upload Build Test Artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: workspace-bundle
+          path: "*.tgz"
+
