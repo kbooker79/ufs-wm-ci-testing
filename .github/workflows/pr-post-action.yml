@@ -27,7 +27,7 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v7
         with:
-          name: workload-bundle
+          name: workspace-bundle
           pattern: '*.tgz'
           merge-multiple: true
       - name: Configure AWS Credentials
