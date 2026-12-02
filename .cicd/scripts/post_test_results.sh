@@ -53,7 +53,7 @@ function post_test() {
 	git remote add sshorigin "${SSH_ORIGIN}" > /dev/null 2>&1 || return 0
 
 	FORK_BRANCH=$(curl --silent "https://api.github.com/repos/ufs-community/${GIT_URL}/pulls/${CHANGE_ID}" | jq -r '.head.ref')
-	git pull sshorigin "${FORK_BRANCH}" || return 0
+	git pull --no-rebase --no-edit sshorigin "${FORK_BRANCH}" || return 0
 	git status
 	git push sshorigin HEAD:"${FORK_BRANCH}" || return 0
 }
