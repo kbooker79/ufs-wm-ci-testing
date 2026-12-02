@@ -1,7 +1,7 @@
 ====START OF HERCULES REGRESSION TESTING LOG====
 
 UFSWM hash used in testing:
-d73ca935302ec45da5d359295026b6f53111c7ab
+60e486e442a01a23d0f74caadfeec127a16625e1
 
 Submodule hashes used in testing:
  532ad5c6da1c827e055df90eaf6c91134f909eed AQM (heads/develop)
@@ -55,20 +55,20 @@ The second time is specifically for the run phase.
 Times/Memory will be empty for failed tests.
 
 BASELINE DIRECTORY: /work2/noaa/epic/hercules/UFS-WM_RT/NEMSfv3gfs/develop-20261119
-COMPARISON DIRECTORY: /work2/noaa/epic/role-epic/stmp/role-epic/FV3_RT/rt_1425635
+COMPARISON DIRECTORY: /work2/noaa/epic/role-epic/stmp/role-epic/FV3_RT/rt_1647527
 
 RT.SH OPTIONS USED:
 * (-a) - HPC PROJECT ACCOUNT: epic
 * (-n) - RUN SINGLE TEST: control_c48
 * (-e) - USE ECFLOW
 
-PASS -- COMPILE 'atm_dyn32_oneapi' [07:12, 05:26] ( 1 remarks )
-PASS -- TEST 'control_c48_oneapi' [09:37, 07:19](1728 MB)
+PASS -- COMPILE 'atm_dyn32_oneapi' [07:12, 05:32] ( 1 remarks )
+PASS -- TEST 'control_c48_oneapi' [09:37, 07:20](1727 MB)
 
 SYNOPSIS:
-Starting Date/Time: 20261202 16:03:56
-Ending Date/Time: 20261202 16:22:05
-Total Time: 00h:18m:19s
+Starting Date/Time: 20261202 17:12:26
+Ending Date/Time: 20261202 17:30:36
+Total Time: 00h:18m:25s
 Compiles Completed: 1/1
 Tests Completed: 1/1
 
