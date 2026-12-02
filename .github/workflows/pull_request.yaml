@@ -37,7 +37,7 @@ jobs:
           export RUNNER_NAME=${{ matrix.runner }}
           export NODE_NAME="${RUNNER_NAME^}"
           export UFS_PLATFORM="${RUNNER_NAME}"
-          echo "test" test.txt
+          echo "test" > test.txt
           tar -vczf $UFS_PLATFORM.tar.gz test.txt
           
       - name: Upload workspace files
