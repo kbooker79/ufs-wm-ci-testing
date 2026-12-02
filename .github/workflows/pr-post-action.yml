@@ -24,6 +24,12 @@ jobs:
       contents: read 
       pull-requests: write
     steps:
+      - name: Download artifacts
+        uses: actions/download-artifact@v7
+        with:
+          name: workload-bundle
+          pattern: '*.tgz'
+          merge-multiple: true
       - name: Configure AWS Credentials
         if: always()
         uses: aws-actions/configure-aws-credentials@v4
