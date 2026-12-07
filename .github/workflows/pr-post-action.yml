@@ -27,7 +27,7 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v7
         with:
-          name: workspace-bundle
+          name: wm_test_logs-${{ matrix.runner }}-oneapi.tgz
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           pattern: '*.tgz'
