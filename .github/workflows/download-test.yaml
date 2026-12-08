@@ -25,7 +25,6 @@ jobs:
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
           merge-multiple: true
-          skip-decompress: true
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
