@@ -18,7 +18,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [orion]
+        runner: [orion, hercules, gaeac6, ursa]
     
     runs-on: [self-hosted, "${{ matrix.runner }}"]
     permissions:
@@ -29,15 +29,11 @@ jobs:
       - name: Download artifacts
         uses: actions/download-artifact@v7
         with:
-          pattern: "*.tgz"
+          name: ${{ matrix.runner }}
+          path: downloaded-files/
           run-id: ${{ github.event.workflow_run.id }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
-          path: ./downloaded-artifacts
-          merge-multiple: true
-          
-      - name: Verify downloaded files
-        run: ls -la ./downloaded-artifacts
-        
+  
       - name: Configure AWS Credentials
         if: always()
         uses: aws-actions/configure-aws-credentials@v4
