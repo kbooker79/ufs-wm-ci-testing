@@ -1,0 +1,22 @@
+name: Build and Upload Artifact
+
+on:
+  workflow_dispatch: 
+
+jobs:
+  build:
+    runs-on: orion
+    steps:
+
+      - name: Generate build files
+        run: |
+          mkdir -p dist
+          echo "Hello S3!" > dist/output.txt
+          tar -vczf wm_logs_orion-oneapi.tgz *.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: my-build-files
+          path: dist/
+          retention-days: 1
