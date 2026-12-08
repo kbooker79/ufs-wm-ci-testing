@@ -21,7 +21,7 @@ jobs:
       - name: Download artifact from build workflow
         uses: actions/download-artifact@v4
         with:
-          name: wm_test_logs-${{ runner.name }}-oneapi.tgz
+          name: wm_test_logs-orion-oneapi.tgz
           path: downloaded-files/
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
