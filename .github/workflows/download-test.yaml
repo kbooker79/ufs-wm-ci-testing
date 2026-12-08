@@ -22,7 +22,6 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: wm_test_logs-orion-oneapi.tgz
-          path: downloaded-files/
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
 
@@ -37,4 +36,4 @@ jobs:
       - name: Copy files to S3
         if: always()
         run: |
-         aws s3 cp ${GITHUB_WORKSPACE}/downloaded-files s3://noaa-epic-prod-jenkins-artifacts/kb-test/ --recursive --exclude "*" --include "*.tgz" 
+         aws s3 cp ${GITHUB_WORKSPACE}/ s3://noaa-epic-prod-jenkins-artifacts/kb-test/ --recursive --exclude "*" --include "*.tgz" 
