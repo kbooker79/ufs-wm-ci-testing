@@ -1,0 +1,45 @@
+name: Copy Artifact to S3
+
+on:
+  workflow_run:
+    workflows: ["Build and Upload Artifact"]
+    types:
+      - completed
+
+jobs:
+  upload-to-s3:
+    # Only run if the build workflow succeeded
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
+    name: Execute on Selected Runner
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [orion, gaeac6, hercules]    
+    runs-on: [self-hosted, "${{ matrix.runner }}"]
+    
+    # Required if using AWS OIDC authentication
+    permissions:
+      id-token: write
+      contents: read
+
+    steps:
+      - name: Download artifact from build workflow
+        uses: actions/download-artifact@v7
+        with:
+          name: ${{ matrix.runner }}
+          path: downloaded-files/
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ github.event.workflow_run.id }}
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          # Recommended: Use IAM Role via OIDC
+          role-to-assume: arn:aws:iam::211527314271:role/github-actions-s3 
+          aws-region: us-east-1
+        
+
+      - name: Copy files to S3
+        if: always()
+        run: |
+         aws s3 cp ${GITHUB_WORKSPACE}/downloaded-files/ s3://noaa-epic-prod-jenkins-artifacts/kb-test/ --recursive --exclude "*" --include "*.tgz" 

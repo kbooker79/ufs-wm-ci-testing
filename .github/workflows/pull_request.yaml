@@ -19,7 +19,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        runner: [orion]
+        runner: [orion, hercules, gaeac6, ursa]
     
     # self-hosted is required, followed by the specific runner label from the matrix
     runs-on: [self-hosted, "${{ matrix.runner }}"]
@@ -31,6 +31,33 @@ jobs:
       actions: write 
 
     steps:
+      - name: Checkout repo
+        uses: actions/checkout@v7
+        with:
+         ref: ${{ github.event.pull_request.head.sha }}
+         submodules: recursive
+        
+      - name: UFS Weather Model build 
+        run: |
+          echo "Building on runner: ${{ matrix.runner }}"
+          export NODE_NAME=${{ matrix.runner }}
+          export UFS_COMPILER="oneapi"
+          .cicd/scripts/wm_build.sh
+  
+      - name: UFS Weather Model test
+        run: |
+          echo "Building on runner: ${{ matrix.runner }}"
+          export RUNNER_NAME=${{ matrix.runner }}
+          export NODE_NAME="${RUNNER_NAME^}"
+          export UFS_PLATFORM="${RUNNER_NAME}"
+          export UFS_COMPILER="oneapi"
+          export ACCNR=epic
+          sed  's/workflow="-r"/workflow="-e"/g' -i .cicd/scripts/regression_test.sh || true
+          export WM_REGRESSION_TESTS=true
+          export GIT_URL="ufs-wm-ci-testing"
+          export CHANGE_ID=${{ github.event.pull_request.number }} 
+          export WM_OPERATIONAL_TESTS=control_c48
+          CREATE_BASELINE=false .cicd/scripts/wm_test.sh
       - name: UFS Weather Model Post Test Results 
         run: |
           export RUNNER_NAME=${{ matrix.runner }}
@@ -39,15 +66,14 @@ jobs:
           export UFS_COMPILER="oneapi" 
           export CHANGE_ID=${{ github.event.pull_request.number }} 
           export GIT_URL="ufs-wm-ci-testing"
-          cd ${GITHUB_WORKSPACE}
-          echo "test log" > tests/logs/RegressionTests_${UFS_PLATFORM}.log
           [[ -d tests/logs ]] && cd tests/logs && tar --create --gzip --verbose --dereference --file ../../wm_test_logs-${UFS_PLATFORM}-${UFS_COMPILER}.tgz log_${UFS_PLATFORM}/* RegressionTests_${UFS_PLATFORM}.log || cat /dev/null > ../../wm_test_logs-${UFS_PLATFORM}-${UFS_COMPILER}.tgz
-          
+          cd ${GITHUB_WORKSPACE}
+          cat .cicd/scripts/post_test_results.sh
+          .cicd/scripts/post_test_results.sh $UFS_PLATFORM RT 
           
       - name: Upload Build Test Artifacts
         uses: actions/upload-artifact@v7
         with:
-          name: wm_test_logs-${{ matrix.runner }}-oneapi.tgz
-          path: "**/*.tgz"
-          archive: false
-
+          name: ${{ matrix.runner }}
+          path: "*.tgz"
+          

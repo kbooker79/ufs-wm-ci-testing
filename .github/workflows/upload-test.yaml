@@ -1,0 +1,29 @@
+name: Build and Upload Artifact
+
+on:
+  workflow_dispatch: 
+
+jobs:
+        
+  build:
+    name: Execute on Selected Runner
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [orion, gaeac6, hercules]    
+    runs-on: [self-hosted, "${{ matrix.runner }}"]
+    steps:
+
+      - name: Generate build files
+        run: |
+          mkdir -p dist
+          echo "Hello S3!" > dist/output.txt
+          tar -vczf dist/wm_logs_${{ matrix.runner }}-oneapi.tgz dist/*.txt
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: ${{ matrix.runner }}
+          path: "dist/*.tgz"
+          
+       
