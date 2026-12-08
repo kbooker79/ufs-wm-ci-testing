@@ -4,9 +4,13 @@ on:
   workflow_dispatch: 
 
 jobs:
+        
   build:
-     matrix:
-        runner: [orion, hercules, gaeac6  ]
+    name: Execute on Selected Runner
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [orion, gaeac6, hercules]    
     runs-on: [self-hosted, "${{ matrix.runner }}"]
     steps:
 
