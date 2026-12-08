@@ -15,7 +15,7 @@ jobs:
           tar -vczf dist/wm_logs_orion-oneapi.tgz dist/*.txt
 
       - name: Upload artifact
-        uses: actions/upload-artifact@v8
+        uses: actions/upload-artifact@v7
         with:
           name: wm_test_logs-orion-oneapi.tgz
           path: "dist/*.tgz"
