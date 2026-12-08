@@ -50,3 +50,6 @@ jobs:
           path: "*.tgz"
           archive: false
 
+      - name: Verify downloaded files
+        run: ls -lart *.tgz 
+
