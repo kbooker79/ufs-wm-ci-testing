@@ -22,6 +22,7 @@ jobs:
         uses: actions/download-artifact@v7
         with:
           pattern: "*.tgz"
+          path: downloaded-files/
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
           merge-multiple: true
@@ -37,4 +38,4 @@ jobs:
       - name: Copy files to S3
         if: always()
         run: |
-         aws s3 cp ${GITHUB_WORKSPACE}/ s3://noaa-epic-prod-jenkins-artifacts/kb-test/ --recursive --exclude "*" --include "*.tgz" 
+         aws s3 cp ${GITHUB_WORKSPACE}/downloaded-files/ s3://noaa-epic-prod-jenkins-artifacts/kb-test/ --recursive --exclude "*" --include "*.tgz" 
