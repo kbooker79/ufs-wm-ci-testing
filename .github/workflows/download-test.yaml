@@ -10,7 +10,7 @@ jobs:
   upload-to-s3:
     # Only run if the build workflow succeeded
     if: ${{ github.event.workflow_run.conclusion == 'success' }}
-    runs-on: orion
+    runs-on: ubuntu-latest
     
     # Required if using AWS OIDC authentication
     permissions:
