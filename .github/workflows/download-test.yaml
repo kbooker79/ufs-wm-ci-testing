@@ -19,11 +19,12 @@ jobs:
 
     steps:
       - name: Download artifact from build workflow
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: wm_logs_orion-oneapi.tgz
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
+          skip-decompress: true
 
       - name: Configure AWS Credentials
         uses: aws-actions/configure-aws-credentials@v4
