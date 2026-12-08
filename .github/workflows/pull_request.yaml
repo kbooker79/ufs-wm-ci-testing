@@ -47,9 +47,7 @@ jobs:
       - name: Upload Build Test Artifacts
         uses: actions/upload-artifact@v7
         with:
-          path: "*.tgz"
+          name: wm_test_logs-${{ matrix.runner }}-oneapi.tgz
+          path: "**/*.tgz"
           archive: false
-
-      - name: Verify downloaded files
-        run: ls -lart *.tgz 
 
