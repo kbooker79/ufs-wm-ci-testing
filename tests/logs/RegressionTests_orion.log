@@ -1,7 +1,7 @@
 ====START OF ORION REGRESSION TESTING LOG====
 
 UFSWM hash used in testing:
-e6f2c9e82a980550277735bf1b0e9b7ef260bfef
+90960433d0888aee998135075ea16620dce9cdef
 
 Submodule hashes used in testing:
  532ad5c6da1c827e055df90eaf6c91134f909eed AQM (heads/develop)
@@ -44,7 +44,7 @@ Submodule hashes used in testing:
 -68953f566b4d728b9ecf9a352c56e2aaeec6d8ec UFSATM/upp/sorc/libIFI.fd
 -8fdeb7a816bab893f670e7f592e98713ff613c8e UFSATM/upp/sorc/ncep_post.fd/post_gtg.fd
  3a5e3be7ce5927dca803964aa959734f74d33a57 WW3 (3a5e3be)
- c6c7f1a5fc31a8ebb9c9941e3918757804233510 fire_behavior (heads/emc/develop)
+ c6c7f1a5fc31a8ebb9c9941e3918757804233510 fire_behavior (remotes/origin/HEAD)
  0dfed08b2df47cac1eaf32a49d4167c5991eeeb2 stochastic_physics (remotes/origin/HEAD)
 
 
@@ -55,24 +55,24 @@ The second time is specifically for the run phase.
 Times/Memory will be empty for failed tests.
 
 BASELINE DIRECTORY: /work2/noaa/epic/UFS-WM_RT/NEMSfv3gfs/develop-20261119
-COMPARISON DIRECTORY: /work2/noaa/epic/role-epic/stmp/role-epic/FV3_RT/rt_1629159
+COMPARISON DIRECTORY: /work2/noaa/epic/role-epic/stmp/role-epic/FV3_RT/rt_2978343
 
 RT.SH OPTIONS USED:
 * (-a) - HPC PROJECT ACCOUNT: epic
 * (-n) - RUN SINGLE TEST: control_c48
 * (-e) - USE ECFLOW
 
-PASS -- COMPILE 'atm_dyn32_oneapi' [10:11, 08:25] ( 1 remarks )
-PASS -- TEST 'control_c48_oneapi' [14:41, 12:18](1662 MB)
+PASS -- COMPILE 'atm_dyn32_oneapi' [10:10, 08:15] ( 1 remarks )
+PASS -- TEST 'control_c48_oneapi' [14:32, 12:27](1664 MB)
 
 SYNOPSIS:
-Starting Date/Time: 20261208 16:40:39
-Ending Date/Time: 20261208 17:06:49
-Total Time: 00h:26m:22s
+Starting Date/Time: 20261208 17:30:09
+Ending Date/Time: 20261208 17:56:08
+Total Time: 00h:26m:11s
 Compiles Completed: 1/1
 Tests Completed: 1/1
 
-LOGPATH: /work2/noaa/epic/role-epic/ufs-community/orion/actions-runners/runner003/_work/ufs-wm-ci-testing/ufs-wm-ci-testing/tests/logs/log_orion
+LOGPATH: /work2/noaa/epic/role-epic/ufs-community/orion/actions-runners/runner002/_work/ufs-wm-ci-testing/ufs-wm-ci-testing/tests/logs/log_orion
   * Compile logs located at: compile_<compile_name>_<compiler>.log
   * Test logs located at: run_<test_name>_<compiler>.log
 
