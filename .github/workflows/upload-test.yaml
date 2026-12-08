@@ -17,7 +17,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: wm_test_logs-orion-oneapi.tgz
+          name: my-bundle
           path: "dist/*.tgz"
-          archive: false
+          
        
