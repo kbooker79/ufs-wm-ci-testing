@@ -26,7 +26,7 @@ jobs:
       - name: Download artifact from build workflow
         uses: actions/download-artifact@v7
         with:
-          name: my-bundle
+          name: ${{ matrix.runner }}
           path: downloaded-files/
           github-token: ${{ secrets.GITHUB_TOKEN }}
           run-id: ${{ github.event.workflow_run.id }}
