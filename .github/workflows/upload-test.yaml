@@ -12,11 +12,12 @@ jobs:
         run: |
           mkdir -p dist
           echo "Hello S3!" > dist/output.txt
-          tar -vczf wm_logs_orion-oneapi.tgz *.txt
+          tar -vczf wm_logs_${{ runner.name }}-oneapi.tgz *.txt
 
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
-          name: my-build-files
-          path: dist/
-          retention-days: 1
+          name: wm_test_logs-${{ runner.name }}-oneapi.tgz
+          path: "dist/*.tgz"
+          archive: false
+       
