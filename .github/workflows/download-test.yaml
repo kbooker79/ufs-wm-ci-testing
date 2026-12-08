@@ -19,7 +19,7 @@ jobs:
 
     steps:
       - name: Download artifact from build workflow
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@v7
         with:
           pattern: "*.tgz"
           github-token: ${{ secrets.GITHUB_TOKEN }}
