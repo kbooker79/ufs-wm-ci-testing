@@ -75,5 +75,9 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.runner }}
-          path: "*.tgz"
+          path: |
+           **/*.tgz
+           **/*.txt
+           **/*.json
+           **/*.csv
           
