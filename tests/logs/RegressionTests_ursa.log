@@ -1,7 +1,7 @@
 ====START OF URSA REGRESSION TESTING LOG====
 
 UFSWM hash used in testing:
-383a15865918dc3bdf14307803889a9d3b1e5a4e
+b41a49f4f9ece540f06aa7a146898ceb277ba38e
 
 Submodule hashes used in testing:
  532ad5c6da1c827e055df90eaf6c91134f909eed AQM (heads/develop)
@@ -55,20 +55,20 @@ The second time is specifically for the run phase.
 Times/Memory will be empty for failed tests.
 
 BASELINE DIRECTORY: /scratch4/NAGAPE/epic/role-epic/UFS-WM_RT/NEMSfv3gfs/develop-20261124
-COMPARISON DIRECTORY: /scratch4/NAGAPE/epic/role.epic/stmp/RT_RUNDIRS/role.epic/FV3_RT/rt_3466718
+COMPARISON DIRECTORY: /scratch4/NAGAPE/epic/role.epic/stmp/RT_RUNDIRS/role.epic/FV3_RT/rt_1147745
 
 RT.SH OPTIONS USED:
 * (-a) - HPC PROJECT ACCOUNT: epic
 * (-n) - RUN SINGLE TEST: control_c48
 * (-e) - USE ECFLOW
 
-PASS -- COMPILE 'atm_dyn32_oneapi' [07:14, 04:30] ( 1 remarks )
-PASS -- TEST 'control_c48_oneapi' [14:25, 11:50](1686 MB)
+PASS -- COMPILE 'atm_dyn32_oneapi' [07:12, 05:00] ( 1 remarks )
+PASS -- TEST 'control_c48_oneapi' [07:24, 05:11](1681 MB)
 
 SYNOPSIS:
-Starting Date/Time: 20261211 17:42:57
-Ending Date/Time: 20261211 18:05:51
-Total Time: 00h:23m:17s
+Starting Date/Time: 20261211 20:20:01
+Ending Date/Time: 20261211 20:35:52
+Total Time: 00h:16m:16s
 Compiles Completed: 1/1
 Tests Completed: 1/1
 
