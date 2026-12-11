@@ -31,12 +31,19 @@ jobs:
       actions: write 
 
     steps:
-      - name: Checkout repo
+      - name: Checkout Repo
         uses: actions/checkout@v7
         with:
          ref: ${{ github.event.pull_request.head.sha }}
          submodules: recursive
-        
+         
+      - name: Initialize on ${{ matrix.runner }}  
+        run: |
+         echo "${{ github.event.pull_request.number }}" > pr_number.txt
+         echo "${{ github.run_attempt }}" > pr_run_attempt.txt
+         export STAGE_NAME="Initialize on ${{ matrix.runner }}"
+         .cicd/scripts/disk_usage.sh
+         
       - name: UFS Weather Model build 
         run: |
           echo "Building on runner: ${{ matrix.runner }}"
@@ -44,7 +51,7 @@ jobs:
           export UFS_COMPILER="oneapi"
           .cicd/scripts/wm_build.sh
   
-      - name: UFS Weather Model test
+      - name: UFS Weather Model Test 
         run: |
           echo "Building on runner: ${{ matrix.runner }}"
           export RUNNER_NAME=${{ matrix.runner }}
@@ -58,6 +65,12 @@ jobs:
           export CHANGE_ID=${{ github.event.pull_request.number }} 
           export WM_OPERATIONAL_TESTS=control_c48
           CREATE_BASELINE=false .cicd/scripts/wm_test.sh
+          
+      - name: Test on ${{ matrix.runner }}  
+        run: |
+         export STAGE_NAME="Test on ${{ matrix.runner }}"
+         .cicd/scripts/disk_usage.sh
+         
       - name: UFS Weather Model Post Test Results 
         run: |
           export RUNNER_NAME=${{ matrix.runner }}
