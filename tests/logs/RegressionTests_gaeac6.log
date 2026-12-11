@@ -1,7 +1,7 @@
 ====START OF GAEAC6 REGRESSION TESTING LOG====
 
 UFSWM hash used in testing:
-b41a49f4f9ece540f06aa7a146898ceb277ba38e
+5c281a6d612d4190029798ced1cf93bae9159779
 
 Submodule hashes used in testing:
  532ad5c6da1c827e055df90eaf6c91134f909eed AQM (heads/develop)
@@ -55,7 +55,7 @@ The second time is specifically for the run phase.
 Times/Memory will be empty for failed tests.
 
 BASELINE DIRECTORY: /gpfs/f6/bil-fire8/world-shared/role.epic/UFS-WM_RT/NEMSfv3gfs/develop-20261124
-COMPARISON DIRECTORY: /gpfs/f6/epic/proj-shared/role.epic/RT_RUNDIRS/role.epic/FV3_RT/rt_3960281
+COMPARISON DIRECTORY: /gpfs/f6/epic/proj-shared/role.epic/RT_RUNDIRS/role.epic/FV3_RT/rt_4015366
 
 RT.SH OPTIONS USED:
 * (-a) - HPC PROJECT ACCOUNT: epic
@@ -63,11 +63,11 @@ RT.SH OPTIONS USED:
 * (-e) - USE ECFLOW
 
 PASS -- COMPILE 'atm_dyn32_oneapi' [06:11, 04:08] ( 1 remarks )
-PASS -- TEST 'control_c48_oneapi' [06:21, 04:51](1574 MB)
+PASS -- TEST 'control_c48_oneapi' [06:22, 04:44](1572 MB)
 
 SYNOPSIS:
-Starting Date/Time: 20261211 15:15:42
-Ending Date/Time: 20261211 15:29:38
+Starting Date/Time: 20261211 16:03:52
+Ending Date/Time: 20261211 16:17:51
 Total Time: 00h:14m:09s
 Compiles Completed: 1/1
 Tests Completed: 1/1
