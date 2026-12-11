@@ -1,7 +1,7 @@
 ====START OF ORION REGRESSION TESTING LOG====
 
 UFSWM hash used in testing:
-383a15865918dc3bdf14307803889a9d3b1e5a4e
+b41a49f4f9ece540f06aa7a146898ceb277ba38e
 
 Submodule hashes used in testing:
  532ad5c6da1c827e055df90eaf6c91134f909eed AQM (heads/develop)
@@ -55,20 +55,20 @@ The second time is specifically for the run phase.
 Times/Memory will be empty for failed tests.
 
 BASELINE DIRECTORY: /work2/noaa/epic/UFS-WM_RT/NEMSfv3gfs/develop-20261124
-COMPARISON DIRECTORY: /work2/noaa/epic/role-epic/stmp/role-epic/FV3_RT/rt_1282856
+COMPARISON DIRECTORY: /work2/noaa/epic/role-epic/stmp/role-epic/FV3_RT/rt_1668718
 
 RT.SH OPTIONS USED:
 * (-a) - HPC PROJECT ACCOUNT: epic
 * (-n) - RUN SINGLE TEST: control_c48
 * (-e) - USE ECFLOW
 
-PASS -- COMPILE 'atm_dyn32_oneapi' [09:11, 08:09] ( 1 remarks )
-PASS -- TEST 'control_c48_oneapi' [14:31, 12:14](1671 MB)
+PASS -- COMPILE 'atm_dyn32_oneapi' [10:11, 08:34] ( 1 remarks )
+PASS -- TEST 'control_c48_oneapi' [14:33, 12:11](1664 MB)
 
 SYNOPSIS:
-Starting Date/Time: 20261211 11:44:00
-Ending Date/Time: 20261211 12:09:06
-Total Time: 00h:25m:18s
+Starting Date/Time: 20261211 14:20:00
+Ending Date/Time: 20261211 14:46:05
+Total Time: 00h:26m:17s
 Compiles Completed: 1/1
 Tests Completed: 1/1
 
