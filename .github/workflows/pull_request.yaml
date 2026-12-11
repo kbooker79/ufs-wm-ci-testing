@@ -39,6 +39,7 @@ jobs:
          
       - name: Initialize on ${{ matrix.runner }}  
         run: |
+         echo "${{ github.event.pull_request.number }}" > pr_number.txt
          export STAGE_NAME="Initialize on ${{ matrix.runner }}"
          .cicd/scripts/disk_usage.sh
          
