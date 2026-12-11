@@ -44,8 +44,8 @@ jobs:
       - name: Upload Files to S3 via AWS CLI
         if: always()
         run: |
-          export PR_NUMBER=$(cat pr_number.txt)
-          export RUN_ATTEMPT=$(cat pr_run_attempt.txt)
+          export PR_NUMBER=$(cat downloaded-files/pr_number.txt)
+          export RUN_ATTEMPT=$(cat downloaded-files/pr_run_attempt.txt)
           export GITHUB_REPO_NAME=${{ github.event.repository.name }}     
           aws s3 cp ${GITHUB_WORKSPACE}/downloaded-files s3://noaa-epic-prod-jenkins-artifacts/jobs/$GITHUB_REPO_NAME/pipeline/PR_$PR_NUMBER/$RUN_ATTEMPT --recursive --exclude "*" --include "*.tgz" --include "*.txt"  --include "*.json"  --include "*.csv"
      
